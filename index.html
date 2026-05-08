@@ -25,17 +25,17 @@ body{display:flex;flex-direction:column;height:100dvh}
 .reset-btn{background:none;border:1px solid var(--border);color:var(--mid);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:'Inter',sans-serif}
 .reset-btn:active{opacity:.6}
 .scoreboard{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 20px;gap:2px}
-.macro-row{display:flex;align-items:center;padding:14px 20px;border-radius:12px;cursor:pointer;border:1px solid transparent;user-select:none;transition:opacity .1s,transform .1s}
+.macro-row{display:flex;align-items:center;padding:14px 20px;border-radius:12px;cursor:pointer;border:1px solid transparent;user-select:none;transition:opacity .1s,transform .1s;position:relative}
 .macro-row:active{opacity:.7;transform:scale(.99)}
-.macro-row .label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);width:42px;font-weight:500;flex-shrink:0}
-.macro-row .value{flex:1;text-align:center;font-family:'Oswald',sans-serif;font-size:72px;font-weight:700;line-height:1;letter-spacing:-.02em}
-.macro-row .unit{font-family:'Oswald',sans-serif;font-size:14px;font-weight:300;color:var(--dim);margin-left:6px;align-self:flex-end;padding-bottom:10px;width:42px;flex-shrink:0}
+.macro-row .label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);font-weight:500;position:absolute;left:20px}
+.macro-row .value{width:100%;text-align:center;font-family:'Oswald',sans-serif;font-size:72px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.macro-row .unit{display:none}
 .macro-row[data-macro="cal"] .value{color:var(--cal)}
 .macro-row[data-macro="pro"] .value{color:var(--pro)}
 .macro-row[data-macro="carb"] .value{color:var(--carb)}
 .macro-row[data-macro="fat"] .value{color:var(--fat)}
 .divider{height:1px;background:var(--border);margin:0 24px;flex-shrink:0}
-.undo-btn{background:none;border:1px solid var(--border);color:var(--border);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-family:'Inter',sans-serif;font-weight:500;padding:5px 10px;border-radius:14px;cursor:pointer;flex-shrink:0;transition:all .15s}
+.undo-btn{background:none;border:1px solid var(--border);color:var(--border);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-family:'Inter',sans-serif;font-weight:500;padding:5px 0;border-radius:14px;cursor:pointer;transition:all .15s;width:56px;text-align:center;position:absolute;right:20px}
 .undo-btn.has-entries{color:var(--mid);border-color:#444}
 .undo-btn:active{opacity:.5}
 
@@ -124,13 +124,13 @@ canvas#report-chart{display:block;width:100%;height:160px}
     <button class="reset-btn" id="reset-btn">Reset</button>
   </div>
   <div class="scoreboard">
-    <div class="macro-row" data-macro="cal"><span class="label">Cal</span><span class="value" id="val-cal">0</span><span class="unit">kcal</span><button class="undo-btn" id="undo-cal" title="Undo last entry">Undo</button></div>
+    <div class="macro-row" data-macro="cal"><span class="label">kcal</span><span class="value" id="val-cal">0</span><span class="unit">kcal</span><button class="undo-btn" id="undo-cal" title="Undo last entry">Undo</button></div>
     <div class="divider"></div>
-    <div class="macro-row" data-macro="pro"><span class="label">Pro</span><span class="value" id="val-pro">0</span><span class="unit">g</span><button class="undo-btn" id="undo-pro" title="Undo last entry">Undo</button></div>
+    <div class="macro-row" data-macro="pro"><span class="label">pro<span style="text-transform:none">/g</span></span><span class="value" id="val-pro">0</span><span class="unit">g</span><button class="undo-btn" id="undo-pro" title="Undo last entry">Undo</button></div>
     <div class="divider"></div>
-    <div class="macro-row" data-macro="carb"><span class="label">Car</span><span class="value" id="val-carb">0</span><span class="unit">g</span><button class="undo-btn" id="undo-carb" title="Undo last entry">Undo</button></div>
+    <div class="macro-row" data-macro="carb"><span class="label">car<span style="text-transform:none">/g</span></span><span class="value" id="val-carb">0</span><span class="unit">g</span><button class="undo-btn" id="undo-carb" title="Undo last entry">Undo</button></div>
     <div class="divider"></div>
-    <div class="macro-row" data-macro="fat"><span class="label">Fat</span><span class="value" id="val-fat">0</span><span class="unit">g</span><button class="undo-btn" id="undo-fat" title="Undo last entry">Undo</button></div>
+    <div class="macro-row" data-macro="fat"><span class="label">fat<span style="text-transform:none">/g</span></span><span class="value" id="val-fat">0</span><span class="unit">g</span><button class="undo-btn" id="undo-fat" title="Undo last entry">Undo</button></div>
   </div>
 
 </div>
